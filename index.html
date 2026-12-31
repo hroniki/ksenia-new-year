@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101a30">
+  <title>Письмо для Ксении</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh;
+      color: #f7f0df; font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(ellipse at 50% 5%, #263b5d 0%, #14233d 42%, #0b1427 100%);
+      overflow-x: hidden;
+    }
+    #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    .screen { position: relative; z-index: 2; min-height: 100vh; min-height: 100dvh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px 20px 38px; text-align: center; }
+    .eyebrow { color: #d9bd7a; letter-spacing: .22em; font: 11px Arial,sans-serif; text-transform: uppercase; }
+    h1 { font-size: clamp(32px, 9vw, 48px); line-height: 1.1; color: #f0d99c; margin: 16px 0 8px; font-weight: normal; }
+    .subtitle { color: #d3d8e2; font: 14px/1.6 Arial,sans-serif; }
+    .cat { font-size: 58px; margin: 20px 0 12px; animation: bob 2.4s ease-in-out infinite; }
+    @keyframes bob { 0%,100% {transform:translateY(0) rotate(-3deg)} 50% {transform:translateY(-9px) rotate(3deg)} }
+    button {
+      border: 1px solid #e6ca87; border-radius: 999px; padding: 16px 25px;
+      background: linear-gradient(135deg,#f1d99e,#bd914b); color: #18243a;
+      font: bold 14px Arial,sans-serif; letter-spacing: .02em; cursor: pointer;
+      box-shadow: 0 8px 30px #0005; margin-top: 20px;
+    }
+    button:active { transform: scale(.98); }
+    #letterScreen { display:none; justify-content:flex-start; text-align:left; padding-top: max(28px, env(safe-area-inset-top)); }
+    .paper {
+      width: min(100%, 620px); margin: 0 auto; padding: 27px 22px 30px;
+      border: 1px solid #d8c18c; border-radius: 15px;
+      background: linear-gradient(145deg,#fffaf0,#f1e7d2);
+      color: #273047; box-shadow: 0 18px 55px #0006; min-height: 60vh;
+    }
+    .paper-top { text-align:center; color:#a17b3d; font:11px Arial,sans-serif; letter-spacing:.18em; margin-bottom:22px; }
+    #typed { white-space: pre-wrap; font-size: 16px; line-height: 1.68; overflow-wrap: anywhere; }
+    .cursor { display:inline-block; width:2px; height:1em; background:#a17b3d; vertical-align:-2px; animation:blink .8s steps(2) infinite; }
+    @keyframes blink { 50% {opacity:0} }
+    #ending { opacity:0; transform:translateY(12px); text-align:center; margin-top:28px; color:#9b7132;
+      font-size:clamp(25px,7vw,34px); transition: opacity 1.2s ease, transform 1.2s ease; }
+    #ending.show { opacity:1; transform:translateY(0); }
+    .signature { text-align:center; color:#9b7132; font:12px Arial,sans-serif; margin-top:12px; letter-spacing:.08em; }
+    .hint { margin-top:18px; color:#c7cfdd; font:12px Arial,sans-serif; text-align:center; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main id="welcome" class="screen">
+  <div class="eyebrow">маленькое новогоднее чудо</div>
+  <h1>Для Ксении</h1>
+  <div class="subtitle">У тебя есть одно очень личное письмо...</div>
+  <div class="cat">🐈</div>
+  <div class="subtitle">От одного пушистого отправителя</div>
+  <button id="open">💌 Открыть письмо</button>
+</main>
+
+<main id="letterScreen" class="screen">
+  <article class="paper">
+    <div class="paper-top">✦ ПИСЬМО ДЛЯ КСЕНИИ ✦</div>
+    <div id="typed"></div><span id="cursor" class="cursor"></span>
+    <div id="ending">С Новым годом, зайка ❤️</div>
+    <div id="signature" class="signature hidden">— от кота 🐾</div>
+  </article>
+  <div class="hint" id="hint">Письмо печатается…</div>
+  <button id="showAll" class="hidden">Показать письмо целиком</button>
+</main>
+
+<script>
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); try { tg.requestFullscreen(); } catch(e) {} }
+
+  const message = `С новым годом Ксень) Я хотел бы подвести итоги года с тобой и поблагодарить тебя за все приятные моменты с тобой.
+
+Я и в правду радуюсь при виде тебя и тем более радостно на душе когда мы вместе куда-то идём или просто гуляем. Ты единственная с кем я вообще так хорошо общаюсь как не странно и такая особенность у нас была с самого начала. Ты много чем меня вдохновляла и если бы не ты, я и не был таким активным и открытым как сейчас.
+
+Спасибо тебе за то, что ты не отказываешься ходить со мной куда-либо, кино/кафе/другие места?))) Без тебя моя жизнь была бы не такой живой и насыщенной!!!
+
+Сегодня я хотел отправить тебя в наше изначальное место, где мы сели в первый раз, чтобы всё-таки побывать там в последний раз в этом году и загадать желание на следующий. Душа у тебя яркая и тёплая, и мне безумно нравится она) и я очень стараюсь, чтобы ты была счастлива, чтобы я не творил глупостей, не обижал тебя и другим в обиду не давал. Спасибо, что ты есть!!!
+
+Очень хочется теперь лета чтобы вместе приготовить шашлык и поесть суши перед людьми вместе с тобой. Без тебя никак вообще-то, бубубу. Хочу пожелать тебе любви от родных тебе людей, ведь как никогда семья это пипеся классно и ты их любимый ребёнок, я радуюсь любым твоим мелочам.`;
+
+  const welcome = document.getElementById('welcome');
+  const letterScreen = document.getElementById('letterScreen');
+  const typed = document.getElementById('typed');
+  const cursor = document.getElementById('cursor');
+  const ending = document.getElementById('ending');
+  const signature = document.getElementById('signature');
+  const hint = document.getElementById('hint');
+  const showAll = document.getElementById('showAll');
+  let timer = null, index = 0, finished = false;
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    typed.textContent = message;
+    cursor.style.display = 'none';
+    hint.textContent = ' ';
+    ending.classList.add('show');
+    signature.classList.remove('hidden');
+    showAll.classList.add('hidden');
+  }
+  function typeNext() {
+    if (index >= message.length) { finish(); return; }
+    typed.textContent += message[index++];
+    timer = setTimeout(typeNext, message[index-1] === '\n' ? 240 : 23);
+    if (index % 95 === 0) window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
+  }
+  document.getElementById('open').addEventListener('click', () => {
+    welcome.style.display = 'none';
+    letterScreen.style.display = 'flex';
+    showAll.classList.remove('hidden');
+    typeNext();
+    window.scrollTo(0,0);
+  });
+  showAll.addEventListener('click', finish);
+
+  // Gentle snowfall
+  const canvas = document.getElementById('snow'), ctx = canvas.getContext('2d');
+  let flakes = [];
+  function resize() {
+    canvas.width = window.innerWidth * devicePixelRatio;
+    canvas.height = window.innerHeight * devicePixelRatio;
+    ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    flakes = Array.from({length: Math.min(95, Math.floor(window.innerWidth/4))}, () => ({
+      x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight,
+      r: Math.random()*2.2+.6, speed: Math.random()*0.8+.35, drift: Math.random()*0.7-.35
+    }));
+  }
+  function snow() {
+    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    for (const f of flakes) {
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
+      f.y += f.speed; f.x += f.drift;
+      if (f.y > window.innerHeight+5) { f.y=-5; f.x=Math.random()*window.innerWidth; }
+      if (f.x < -5) f.x=window.innerWidth+5;
+      if (f.x > window.innerWidth+5) f.x=-5;
+    }
+    requestAnimationFrame(snow);
+  }
+  window.addEventListener('resize', resize); resize(); snow();
+</script>
+</body>
+</html>
