@@ -140,9 +140,24 @@ function nextQuestion(){if(answers[index]===null||answers[index]==="")return;if(
 function goBack(){if(index>0){index--;render()}}
 function submitAll(){
  const data={type:"quiz_answers",person,answers:questions.map((q,i)=>({question:q[0],answer:answers[i]||"—"})),wish:$("wishText").value.trim(),submittedAt:new Date().toISOString()};
- if(!tg || !tg.sendData){alert("Открой тест через кнопку в Telegram-боте, чтобы отправить ответы.");return;}
- tg.sendData(JSON.stringify(data));
- show("done");
+ if(!tg || typeof tg.sendData !== "function"){
+   alert("Telegram WebApp не обнаружен. Открой тест через кнопку в личном чате с ботом.");
+   return;
+ }
+ const payload=JSON.stringify(data);
+ const bytes=new TextEncoder().encode(payload).length;
+ const info=`Проверка Telegram на этом устройстве\nПлатформа: ${tg.platform || "не определена"}\nВерсия Telegram WebApp: ${tg.version || "не определена"}\ninitData: ${tg.initData ? "есть" : "пусто"}\nРазмер отправки: ${bytes} байт из 4096`;
+ const send=()=>{
+   try {
+     if(bytes>4096){alert("Слишком много данных для Telegram: "+bytes+" байт. Уменьши текст пожелания.");return;}
+     tg.sendData(payload);
+     show("done");
+   } catch(err) {
+     alert("Ошибка вызова sendData: "+String(err));
+   }
+ };
+ if(typeof tg.showAlert === "function") tg.showAlert(info, send);
+ else { alert(info); send(); }
 }
 for(let i=0;i<24;i++){let p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.top=Math.random()*100+"%";p.style.animationDelay=(Math.random()*7)+"s";p.style.animationDuration=(5+Math.random()*7)+"s";$("particles").appendChild(p);}
 </script>
