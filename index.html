@@ -1,356 +1,149 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#10172b">
-  <title>С Новым годом, Ксения ❤️</title>
-
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      font-family: Georgia, "Times New Roman", serif;
-      color: #fff8f1;
-      background:
-        radial-gradient(ellipse at 50% 0%, #293b60 0%, transparent 55%),
-        linear-gradient(160deg, #10172b, #19243b 55%, #10172b);
-      overflow-x: hidden;
-    }
-
-    #snow {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .page {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 28px 17px;
-    }
-
-    .screen {
-      width: 100%;
-      max-width: 620px;
-      text-align: center;
-      animation: appear 1s ease both;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .decoration {
-      font-size: 34px;
-      margin-bottom: 20px;
-      filter: drop-shadow(0 0 15px #f4d5a5);
-    }
-
-    h1 {
-      font-size: clamp(32px, 8vw, 48px);
-      font-weight: normal;
-      line-height: 1.2;
-      margin: 0 0 18px;
-      color: #ffe5bd;
-      text-shadow: 0 0 25px #e9bd8255;
-    }
-
-    .subtitle {
-      font-size: 17px;
-      line-height: 1.6;
-      color: #e3d8d1;
-      margin: 0 auto 34px;
-    }
-
-    button {
-      border: 1px solid #f3d4a3;
-      background: linear-gradient(135deg, #e8c99e, #c99d70);
-      color: #33251d;
-      border-radius: 30px;
-      padding: 15px 30px;
-      font-family: inherit;
-      font-size: 17px;
-      cursor: pointer;
-      box-shadow: 0 5px 25px #0004;
-      transition: transform .2s, box-shadow .2s;
-    }
-
-    button:active {
-      transform: scale(.97);
-    }
-
-    .letter {
-      text-align: left;
-      padding: 28px 25px;
-      border: 1px solid #f1d8b044;
-      border-radius: 22px;
-      background: rgba(15, 23, 42, .78);
-      box-shadow: 0 15px 55px #0005;
-      backdrop-filter: blur(9px);
-    }
-
-    .letter h2 {
-      text-align: center;
-      color: #ffe2b7;
-      font-weight: normal;
-      font-size: 29px;
-      margin: 0 0 25px;
-    }
-
-    #letterText {
-      white-space: pre-wrap;
-      overflow-wrap: break-word;
-      font-size: 17px;
-      line-height: 1.85;
-      color: #f8eee5;
-      min-height: 100px;
-    }
-
-    .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 19px;
-      margin-left: 2px;
-      vertical-align: middle;
-      background: #f5d6a9;
-      animation: blink .8s infinite;
-    }
-
-    #finalMessage {
-      margin-top: 30px;
-      text-align: center;
-      font-size: clamp(27px, 7vw, 38px);
-      line-height: 1.4;
-      color: #ffe1b3;
-      text-shadow: 0 0 25px #f4c98c77;
-      animation: appear 2s ease both;
-    }
-
-    .heart {
-      display: inline-block;
-      animation: heartbeat 1.5s infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      15% { transform: scale(1.15); }
-      30% { transform: scale(1); }
-      45% { transform: scale(1.1); }
-    }
-
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .letter {
-        padding: 23px 19px;
-      }
-
-      #letterText {
-        font-size: 16px;
-        line-height: 1.8;
-      }
-
-      .subtitle {
-        font-size: 16px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Насколько хорошо мы знаем друг друга?</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--pink:#f34bff;--violet:#8b4dff;--blue:#36c9ff;--text:#f7efff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#08051b;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(3,8,36,.82),rgba(8,3,35,.68) 50%,rgba(28,4,43,.76)),url('neon-bedroom.png') center/cover no-repeat;z-index:-3}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 18% 20%,rgba(0,116,255,.22),transparent 36%),radial-gradient(circle at 85% 55%,rgba(236,30,255,.22),transparent 38%)}
+.particles{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.particles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #a84dff;animation:float 7s infinite ease-in-out}
+@keyframes float{0%,100%{transform:translateY(15px);opacity:.2}50%{transform:translateY(-35px);opacity:1}}
+.wrap{width:min(650px,calc(100% - 28px));margin:0 auto;padding:24px 0 36px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.brand{text-align:center;margin-bottom:16px;text-shadow:0 0 18px #b33dff}
+.brand h1{font-size:clamp(23px,5vw,34px);margin:0 0 6px;font-weight:750;letter-spacing:.2px}
+.brand p{margin:0;color:#d9c7ff;font-size:14px}
+.panel{border:1px solid rgba(202,113,255,.72);border-radius:26px;padding:clamp(20px,5vw,34px);background:rgba(9,7,37,.79);backdrop-filter:blur(16px);box-shadow:0 0 24px rgba(137,53,255,.25),inset 0 0 28px rgba(83,61,255,.08);animation:panelIn .55s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hidden{display:none!important}
+.kicker{text-align:center;color:#e2b9ff;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+h2{text-align:center;font-size:clamp(21px,4.6vw,29px);line-height:1.25;margin:0 0 24px;text-shadow:0 0 16px rgba(219,105,255,.55)}
+.field-label{display:block;color:#d8c6f7;font-size:14px;margin:15px 0 8px}
+input[type=text],textarea{width:100%;border:1px solid rgba(164,104,255,.8);border-radius:15px;padding:15px 16px;background:rgba(12,9,43,.86);color:white;font:inherit;outline:none;box-shadow:inset 0 0 15px rgba(94,57,255,.12);resize:vertical}
+input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 15px rgba(243,75,255,.25)}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{min-height:58px;border:1px solid rgba(153,112,255,.9);border-radius:17px;padding:13px 12px;color:#f8edff;background:linear-gradient(135deg,rgba(39,29,100,.88),rgba(26,9,62,.9));font-size:16px;cursor:pointer;transition:.22s ease;box-shadow:0 0 12px rgba(120,65,255,.13);opacity:0;animation:optionIn .38s ease forwards}
+.option:nth-child(1){animation-delay:.08s}.option:nth-child(2){animation-delay:.18s}.option:nth-child(3){animation-delay:.28s}.option:nth-child(4){animation-delay:.38s}
+@keyframes optionIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.option:active{transform:scale(.98)}
+.option.selected{border-color:#ff68f6;background:linear-gradient(135deg,rgba(121,35,159,.9),rgba(44,23,113,.95));box-shadow:0 0 19px rgba(243,75,255,.5),inset 0 0 12px rgba(243,75,255,.18)}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{border:1px solid #d56aff;border-radius:999px;padding:14px 28px;min-width:170px;color:white;font-size:16px;font-weight:700;cursor:pointer;background:linear-gradient(100deg,#7445ec,#d52acb);box-shadow:0 0 22px rgba(221,58,255,.42);transition:.2s}
+.btn:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.4);box-shadow:none}
+.btn.secondary{background:rgba(32,23,77,.8);border-color:#8068d9;box-shadow:none;min-width:110px}
+.progress-line{height:8px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 0 9px;border:1px solid rgba(193,132,255,.3)}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink));box-shadow:0 0 14px var(--pink);transition:width .35s}
+.progress-text{text-align:center;color:#d9c7ff;font-size:13px;margin-bottom:18px}
+.note{text-align:center;color:#bba9d9;font-size:12px;margin-top:16px}
+textarea{min-height:110px}
+@media(max-width:480px){.options{grid-template-columns:1fr}.wrap{padding-top:18px}.panel{border-radius:21px}.brand{margin-bottom:12px}}
+</style>
 </head>
-
 <body>
-  <canvas id="snow"></canvas>
+<div class="particles" id="particles"></div>
+<main class="wrap">
+  <header class="brand"><h1>Насколько хорошо мы знаем друг друга?</h1><p>Маленький тест для двоих 💜</p></header>
 
-  <main class="page">
+  <section class="panel" id="welcome">
+    <div class="kicker">NEON • LOVE • QUIZ</div>
+    <h2>Кто сегодня проходит тест?</h2>
+    <div class="options">
+      <button class="option" style="opacity:1" onclick="startQuiz('Ярик')">Ярик 💙</button>
+      <button class="option" style="opacity:1" onclick="startQuiz('Ксеня')">Ксеня 💗</button>
+    </div>
+    <p class="note">Выбери своё имя — и погнали ✨</p>
+  </section>
 
-    <section id="intro" class="screen">
-      <div class="decoration">❄️ ✨ ❄️</div>
-      <h1>Для тебя, Ксения</h1>
-      <p class="subtitle">
-        Я кое-что хотел тебе сказать<br>
-      </p>
-      <button id="openLetter">Открыть письмо </button>
-    </section>
+  <section class="panel hidden" id="quiz">
+    <div class="progress-line"><div class="progress-fill" id="progress"></div></div>
+    <div class="progress-text" id="progressText"></div>
+    <div class="kicker" id="who"></div>
+    <h2 id="question"></h2>
+    <div id="answerArea"></div>
+    <div class="actions">
+      <button class="btn secondary" id="backBtn" onclick="goBack()">Назад</button>
+      <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Далее →</button>
+    </div>
+  </section>
 
-    <section id="letterScreen" class="screen hidden">
-      <div class="letter">
-        <h2> прямо сейчас я пишу это письмо от души💚 </h2>
-        <div id="letterText"></div><span id="cursor" class="cursor"></span>
-        <div id="finalMessage" class="hidden">
-          С Новым годом, зайка <span class="heart">❤️</span>
-        </div>
-      </div>
-    </section>
+  <section class="panel hidden" id="wish">
+    <div class="kicker">THE LAST LITTLE THING</div>
+    <h2>Оставь пожелание ❤️</h2>
+    <textarea id="wishText" placeholder="Напиши здесь всё, что хочется..."></textarea>
+    <div class="actions"><button class="btn" onclick="submitAll()">Отправить ответы ✨</button></div>
+    <p class="note">Все ответы и пожелание придут одним сообщением.</p>
+  </section>
 
-  </main>
-
-  <script>
-    // Telegram Mini App
-    const tg = window.Telegram?.WebApp;
-
-    if (tg) {
-      tg.ready();
-      tg.expand();
-
-      try {
-        tg.requestFullscreen?.();
-      } catch (e) {
-        console.log("Полноэкранный режим недоступен");
-      }
-    }
-
-    // Текст письма
-    const paragraphs = [
-      "С новым годом Ксень) Я хотел бы подвести итоги года с тобой и поблагодарить тебя за все приятные моменты с тобой.",
-
-      "Я и в правду радуюсь при виде тебя и тем более радостно на душе когда мы вместе куда-то идём или просто гуляем. Ты единственная с кем я вообще так хорошо общаюсь как не странно и такая особенность у нас была с самого начала. Ты много чем меня вдохновляла и если бы не ты, я и не был таким активным и открытым как сейчас.",
-
-      "Спасибо тебе за то, что ты не отказываешься ходить со мной куда-либо, кино/кафе/другие места?))) Без тебя моя жизнь была бы не такой живой и насыщенной!!!",
-
-      "Сегодня я хотел отправить тебя в наше изначальное место, где мы сели в первый раз, чтобы всё-таки побывать там в последний раз в этом году и загадать желание на следующий. Душа у тебя яркая и тёплая, и мне безумно нравится она) и я очень стараюсь, чтобы ты была счастлива, чтобы я не творил глупостей, не обижал тебя и другим в обиду не давал. Спасибо, что ты есть!!!",
-
-      "Очень хочется теперь лета чтобы вместе приготовить шашлык и поесть суши перед людьми вместе с тобой. Без тебя никак вообще-то, бубубу. Хочу пожелать тебе любви от родных тебе людей, ведь как никогда семья это пипеся классно и ты их любимый ребёнок, я радуюсь любым твоим мелочам."
-    ];
-
-    const fullText = paragraphs.join("\n\n");
-
-    const intro = document.getElementById("intro");
-    const letterScreen = document.getElementById("letterScreen");
-    const letterText = document.getElementById("letterText");
-    const cursor = document.getElementById("cursor");
-    const finalMessage = document.getElementById("finalMessage");
-    const openButton = document.getElementById("openLetter");
-
-    let started = false;
-
-    openButton.addEventListener("click", () => {
-      if (started) return;
-      started = true;
-
-      intro.classList.add("hidden");
-      letterScreen.classList.remove("hidden");
-
-      try {
-        tg?.expand();
-        tg?.requestFullscreen?.();
-      } catch (e) {}
-
-      typeLetter();
-    });
-
-    // Медленная печать текста
-    function typeLetter() {
-      let index = 0;
-
-      function printNext() {
-        if (index >= fullText.length) {
-          cursor.classList.add("hidden");
-
-          setTimeout(() => {
-            finalMessage.classList.remove("hidden");
-          }, 1200);
-
-          return;
-        }
-
-        const character = fullText[index];
-        letterText.textContent += character;
-        index++;
-
-        const delay = character === "\n" ? 650 : 58;
-
-        setTimeout(printNext, delay);
-      }
-
-      printNext();
-    }
-
-    // Анимированный снег на заднем плане
-    const canvas = document.getElementById("snow");
-    const ctx = canvas.getContext("2d");
-
-    let width;
-    let height;
-    let flakes = [];
-
-    function resizeCanvas() {
-      const ratio = window.devicePixelRatio || 1;
-
-      width = window.innerWidth;
-      height = window.innerHeight;
-
-      canvas.width = width * ratio;
-      canvas.height = height * ratio;
-
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-      flakes = Array.from({ length: 100 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 2.5 + 0.5,
-        speed: Math.random() * 0.8 + 0.3,
-        drift: Math.random() * 0.6 - 0.3,
-        opacity: Math.random() * 0.6 + 0.2
-      }));
-    }
-
-    function drawSnow() {
-      ctx.clearRect(0, 0, width, height);
-
-      flakes.forEach(flake => {
-        ctx.beginPath();
-        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${flake.opacity})`;
-        ctx.fill();
-
-        flake.y += flake.speed;
-        flake.x += flake.drift;
-
-        if (flake.y > height + 5) {
-          flake.y = -5;
-          flake.x = Math.random() * width;
-        }
-
-        if (flake.x > width + 5) flake.x = -5;
-        if (flake.x < -5) flake.x = width + 5;
-      });
-
-      requestAnimationFrame(drawSnow);
-    }
-
-    window.addEventListener("resize", resizeCanvas);
-
-    resizeCanvas();
-    drawSnow();
-  </script>
-</body>
-</html>
+  <section class="panel hidden" id="done">
+    <div class="kicker">MESSAGE SENT</div>
+    <h2>Спасибо! 💜</h2>
+    <p style="text-align:center;line-height:1.6">Твои ответы отправлены. Можно закрыть это окошко и возвращаться к своим делам ✨</p>
+  </section>
+</main>
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const sets = {
+"Ярик":[
+["Какой мой любимый цвет?",["Красный","Изумрудный","Бордовый","Чёрный"]],
+["Какой мой любимый салат?",["Цезарь","Крабовый","Оливье","Селёдка под шубой"]],
+["Моя любимая пицца?",["Пепперони","4 сыра","Гавайская","Морская"]],
+["Мой любимый напиток?",["Чай","Кофе","Горячий шоколад","Сок"]],
+["Моё любимое время года?",["Зима","Весна","Осень","Лето"]],
+["Мой самый большой страх?",["Высота","Пауки","Темнота","Резкие звуки"]],
+["Моё любимое животное?",["Кролик","Кот","Собака","Лиса"]],
+["Мой любимый вид отдыха?",["Чтение книг","Прогулки","Сон","Настольные игры"]],
+["Мой любимый фрукт/ягода?",["Клубника","Персик","Черешня","Манго"]]
+],
+"Ксеня":[
+["Я пью чай или кофе по утрам?",["Чай","Кофе"]],
+["С сахаром или без сахара?",["С сахаром","Без сахара"],"sugar"],
+["Почему я был весь в конфетти у Никиты на Новый год?",null,"text"],
+["Я больше люблю спокойную атмосферу или постоянно веселиться?",["Спокойную атмосферу","Постоянно веселиться"]],
+["Какой мой любимый цвет?",["Зелёный","Изумрудный","Ярко-зелёный"]],
+["На какой части тела у меня остался шрам?",["Голова","Нога","Спина"]],
+["Какие мои любимые конфеты?",["Шоколадные с вафельной крошкой","Шоколадки","Я не люблю есть конфеты"]],
+["Что я не люблю больше всего?",["Шумные вечеринки","Кальян","Драматический театр"]],
+["Что я больше всего люблю?",["Обнимать","Смеяться","Пугать"]],
+["Почему я не люблю говорить «пожалуйста» после слова «спасибо»?",null,"text"],
+["Я обожаю...",["Ходить по местам","Гулять на улице","Дома сидеть и в игрульки играть"]]
+]
+};
+let person="", questions=[], answers=[], index=0;
+const $=id=>document.getElementById(id);
+function show(id){["welcome","quiz","wish","done"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function startQuiz(name){person=name;questions=sets[name];answers=Array(questions.length).fill(null);index=0;show("quiz");render();}
+function render(){
+ const q=questions[index]; $("who").textContent=person+" отвечает на вопросы";
+ $("question").textContent=q[0]; $("progressText").textContent=`${index+1} / ${questions.length}`;
+ $("progress").style.width=`${(index/questions.length)*100}%`;
+ $("backBtn").style.visibility=index===0?"hidden":"visible";
+ const area=$("answerArea"); area.innerHTML="";
+ if(q[2]==="text"){
+   const t=document.createElement("textarea");t.placeholder="Напиши свой ответ...";t.value=answers[index]||"";
+   t.addEventListener("input",()=>{answers[index]=t.value;$("nextBtn").disabled=!t.value.trim();});
+   area.appendChild(t);$("nextBtn").disabled=!String(answers[index]||"").trim();
+ }else{
+   const opts=document.createElement("div");opts.className="options";
+   q[1].forEach((label,i)=>{const b=document.createElement("button");b.className="option"+(answers[index]===label?" selected":"");b.textContent=label;b.style.opacity="0";b.onclick=()=>{answers[index]=label;[...opts.children].forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("nextBtn").disabled=false;};opts.appendChild(b);});
+   area.appendChild(opts);$("nextBtn").disabled=!answers[index];
+ }
+ $("nextBtn").textContent=index===questions.length-1?"К пожеланию →":"Далее →";
+ $("quiz").style.animation="none";void $("quiz").offsetWidth;$("quiz").style.animation="";
+}
+function nextQuestion(){if(answers[index]===null||answers[index]==="")return;if(index<questions.length-1){index++;render()}else{show("wish");$("progress").style.width="100%";}}
+function goBack(){if(index>0){index--;render()}}
+function submitAll(){
+ const data={type:"quiz_answers",person,answers:questions.map((q,i)=>({question:q[0],answer:answers[i]||"—"})),wish:$("wishText").value.trim(),submittedAt:new Date().toISOString()};
+ if(!tg || !tg.sendData){alert("Открой тест через кнопку в Telegram-боте, чтобы отправить ответы.");return;}
+ tg.sendData(JSON.stringify(data));
+ show("done");
+}
+for(let i=0;i<24;i++){let p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.top=Math.random()*100+"%";p.style.animationDelay=(Math.random()*7)+"s";p.style.animationDuration=(5+Math.random()*7)+"s";$("particles").appendChild(p);}
+</script>
+</body></html>
